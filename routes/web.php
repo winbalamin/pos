@@ -27,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/batches', [BatchController::class, 'index'])->name('batches.index');
     Route::get('/batches/create', [BatchController::class, 'create'])->name('batches.create');
     Route::post('/batches', [BatchController::class, 'store'])->name('batches.store');
+    Route::get('/batches/{batch}/edit', [BatchController::class, 'edit'])->name('batches.edit');
+    Route::put('/batches/{batch}', [BatchController::class, 'update'])->name('batches.update');
     Route::get('/batches/{batch}', [BatchController::class, 'show'])->name('batches.show');
     Route::post('/batches/{batch}/adjustments', [BatchAdjustmentController::class, 'store'])->name('batches.adjustments.store');
 
@@ -34,6 +36,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/pos/sales', [PosController::class, 'store'])->name('pos.sales.store');
 
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+    Route::get('/invoices/{sale}/edit', [InvoiceController::class, 'edit'])->name('invoices.edit');
+    Route::put('/invoices/{sale}', [InvoiceController::class, 'update'])->name('invoices.update');
     Route::get('/invoices/{sale}', [InvoiceController::class, 'show'])->name('invoices.show');
 
     Route::get('/reports/inventory', [ReportController::class, 'inventory'])->name('reports.inventory');

@@ -56,7 +56,10 @@
                                 <x-status-badge :status="$batch->expiryStatusValue()" :label="$batch->expiryStatusLabel()" />
                             </td>
                             <td class="text-right">
-                                <a href="{{ route('batches.show', $batch) }}" class="btn btn-secondary btn-sm">View</a>
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <a href="{{ route('batches.show', $batch) }}" class="btn btn-secondary btn-sm">View</a>
+                                    <a href="{{ route('batches.edit', $batch) }}" class="btn btn-secondary btn-sm">Edit</a>
+                                </div>
                             </td>
                         </tr>
                     @empty

@@ -15,7 +15,7 @@
         </div>
     @else
         <div class="card max-w-2xl p-5 sm:p-6">
-            <form method="POST" action="{{ route('batches.store') }}" class="space-y-5">
+            <form method="POST" action="{{ route('batches.store') }}" class="space-y-5" novalidate>
                 @csrf
 
                 <div>
@@ -45,7 +45,7 @@
 
                     <div>
                         <label for="initial_qty" class="form-label">In Quantity</label>
-                        <input id="initial_qty" name="initial_qty" type="number" value="{{ old('initial_qty') }}" required min="0.01" step="0.01" inputmode="decimal" class="form-input" placeholder="e.g. 10">
+                        <input id="initial_qty" name="initial_qty" type="number" value="{{ old('initial_qty') }}" required min="1" step="1" inputmode="decimal" class="form-input" placeholder="e.g. 10" autocomplete="off">
                         @error('initial_qty')
                             <p class="form-error">{{ $message }}</p>
                         @enderror

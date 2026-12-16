@@ -7,9 +7,10 @@ It intentionally contains **no double-entry accounting, general ledger, P&L, tax
 ## Features
 
 - **Product master** - inventory code (unique, uppercase), product name, unit and unit selling price.
-- **Batch-based stock in** - every receipt creates its own batch with manufacturing date, expire date, initial quantity and a linked `IN` movement.
+- **Batch-based stock in** - every receipt creates its own batch with manufacturing date, expire date, initial quantity and a linked `IN` movement. Batch number, manufacturing date and expire date can be corrected later from the batch list.
 - **Manual batch selection POS** - choose product -> choose the exact batch (MFG/EXP/remaining balance shown) -> enter quantity -> confirm. No automatic FIFO; only the selected batch is deducted.
 - **Invoices** - every confirmed sale creates an invoice (`INV-YYYY-NNNNN`) with customer details, line items, batch info, unit prices, totals and remarks. Open it from **Invoices** and use **Print / Save as PDF** (A4 layout).
+- **Editable invoices** - after a sale, customer name, phone, remarks, line quantities and unit prices can be corrected with **Edit Invoice**. Quantity changes automatically adjust the linked batch balance and `OUT_POS` transaction; lines cannot be added or removed.
 - **Historical price snapshots** - invoice lines store the product name, unit and unit price used at sale time, so later price/name changes do not alter old invoices.
 - **Stock balance views** - product totals plus batch-level In / Out / Balance, with filters for manufacturing date, expire date and expiry status.
 - **Stock movement log** - every `IN`, `OUT_POS` and `ADJUSTMENT` transaction with reference and remarks. POS references link straight to their invoice.
@@ -113,6 +114,7 @@ php artisan tinker --execute 'App\Models\User::where("email", "owner@batchpos.te
 3. Confirm Sale. Stock is deducted and the invoice opens automatically.
 4. Click **Print / Save as PDF** and choose your printer or "Save as PDF".
 5. Re-open any invoice from **Invoices**, or from the reference link in **Stock Movements**.
+6. Use **Edit Invoice** to correct customer details, remarks, quantities or prices. Editing a quantity keeps the batch balance and stock movement log in sync.
 
 ## Tests
 

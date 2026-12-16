@@ -12,7 +12,7 @@
         <a href="{{ route('pos.index') }}" class="btn btn-primary">New Sale</a>
     </div>
 
-    <form method="GET" action="{{ route('invoices.index') }}" class="card p-4">
+    <form method="GET" action="{{ route('invoices.index') }}" class="js-enter-submit card p-4">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
                 <label for="invoice-search" class="form-label">Search</label>
@@ -65,7 +65,10 @@
                             <td class="text-right tabular-nums">{{ Quantity::format($sale->items_count) }}</td>
                             <td class="text-right font-semibold tabular-nums text-slate-900">{{ Money::format($sale->total_amount) }} <span class="text-xs font-normal text-slate-500">{{ config('shop.currency') }}</span></td>
                             <td class="text-right">
-                                <a href="{{ route('invoices.show', $sale) }}" class="btn btn-secondary btn-sm">View / Print</a>
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <a href="{{ route('invoices.show', $sale) }}" class="btn btn-secondary btn-sm">View / Print</a>
+                                    <a href="{{ route('invoices.edit', $sale) }}" class="btn btn-secondary btn-sm">Edit</a>
+                                </div>
                             </td>
                         </tr>
                     @empty

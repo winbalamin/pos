@@ -8,7 +8,7 @@
     </div>
 
     <div class="card max-w-2xl p-5 sm:p-6">
-        <form method="POST" action="{{ route('products.store') }}">
+        <form method="POST" action="{{ route('products.store') }}" novalidate>
             @csrf
             @include('products._form', ['product' => null, 'submitLabel' => 'Save Product'])
         </form>

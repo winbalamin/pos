@@ -8,7 +8,7 @@
     </div>
 
     <div class="card max-w-2xl p-5 sm:p-6">
-        <form method="POST" action="{{ route('products.update', $product) }}">
+        <form method="POST" action="{{ route('products.update', $product) }}" novalidate>
             @csrf
             @method('PUT')
             @include('products._form', ['product' => $product, 'submitLabel' => 'Update Product'])

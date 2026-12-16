@@ -16,6 +16,7 @@
             <a href="{{ route('invoices.index') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">← Back to invoices</a>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('pos.index') }}" class="btn btn-secondary">New Sale</a>
+                <a href="{{ route('invoices.edit', $sale) }}" class="btn btn-secondary">Edit Invoice</a>
                 <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save as PDF</button>
             </div>
         </div>

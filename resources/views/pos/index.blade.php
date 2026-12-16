@@ -51,7 +51,7 @@
                 </div>
                 <div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
                     <label for="pos-qty" class="sr-only">Quantity</label>
-                    <input id="pos-qty" type="number" step="0.01" min="0.01" inputmode="decimal" class="form-input sm:max-w-48" placeholder="Quantity" disabled>
+                    <input id="pos-qty" type="number" step="1" min="1" inputmode="decimal" class="form-input sm:max-w-48" placeholder="Quantity" autocomplete="off" disabled>
                     <button id="pos-add-btn" type="button" class="btn btn-primary" disabled>Add to Sale</button>
                     <p class="text-xs text-slate-500 sm:ml-auto">Manual batch selection only. No auto-FIFO.</p>
                 </div>

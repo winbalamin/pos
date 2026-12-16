@@ -8,7 +8,7 @@
     ];
 @endphp
 
-<form method="GET" action="{{ $action }}" class="card p-4">
+<form method="GET" action="{{ $action }}" class="js-enter-submit card p-4">
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
             <label for="filter-search" class="form-label">Search</label>

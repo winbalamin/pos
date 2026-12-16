@@ -14,7 +14,7 @@
 
     <div class="card">
         <div class="card-header">
-            <form method="GET" action="{{ route('products.index') }}" class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <form method="GET" action="{{ route('products.index') }}" class="js-enter-submit flex w-full flex-wrap items-center gap-2 sm:w-auto">
                 <label for="product-search" class="sr-only">Search products</label>
                 <input id="product-search" type="search" name="search" value="{{ $search }}" placeholder="Search code or product name…" class="form-input w-full sm:w-72">
                 <button type="submit" class="btn btn-secondary">Search</button>

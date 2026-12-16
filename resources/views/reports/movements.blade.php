@@ -12,7 +12,7 @@
         <a href="{{ route('reports.movements.export', array_filter($filters, fn ($value) => filled($value))) }}" class="btn btn-primary">Export Excel (.xlsx)</a>
     </div>
 
-    <form method="GET" action="{{ route('reports.movements') }}" class="card p-4">
+    <form method="GET" action="{{ route('reports.movements') }}" class="js-enter-submit card p-4">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div>
                 <label for="movement-search" class="form-label">Search</label>

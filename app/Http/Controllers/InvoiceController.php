@@ -2,10 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Sales\UpdateInvoiceAction;
+use App\Exceptions\InsufficientStockException;
 use App\Http\Requests\SaleFilterRequest;
+use App\Http\Requests\UpdateInvoiceRequest;
 use App\Models\Sale;
 use App\Support\SearchTerm;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class InvoiceController extends Controller
@@ -40,5 +45,31 @@ class InvoiceController extends Controller
         $sale->load(['items' => fn ($query) => $query->orderBy('id')]);
 
         return view('invoices.show', compact('sale'));
+    }
+
+    public function edit(Sale $sale): View
+    {
+        $sale->load(['items' => fn ($query) => $query->orderBy('id')]);
+
+        return view('invoices.edit', compact('sale'));
+    }
+
+    public function update(UpdateInvoiceRequest $request, Sale $sale, UpdateInvoiceAction $updateInvoice): RedirectResponse
+    {
+        try {
+            $updateInvoice->handle(
+                $sale,
+                $request->validated('items'),
+                $request->validated('customer_name'),
+                $request->validated('customer_phone'),
+                $request->validated('remarks'),
+            );
+        } catch (InsufficientStockException $exception) {
+            throw ValidationException::withMessages(['items' => $exception->getMessage()]);
+        }
+
+        return redirect()
+            ->route('invoices.show', $sale)
+            ->with('success', "Invoice {$sale->invoice_no} was updated.");
     }
 }

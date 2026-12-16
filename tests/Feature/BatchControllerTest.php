@@ -189,4 +189,124 @@ class BatchControllerTest extends TestCase
             ->assertSee('Opening stock')
             ->assertSee('Adjust stock');
     }
+
+    public function test_batch_edit_page_renders_current_batch_details(): void
+    {
+        $user = User::factory()->create();
+        $batch = ProductBatch::factory()->create([
+            'batch_no' => 'OCT-2026',
+            'mfg_date' => '2026-10-01',
+            'exp_date' => '2027-10-01',
+        ]);
+
+        $this->actingAs($user)->get(route('batches.edit', $batch))
+            ->assertOk()
+            ->assertSee('Edit Batch')
+            ->assertSee('OCT-2026')
+            ->assertSee('2026-10-01')
+            ->assertSee('2027-10-01')
+            ->assertSee('Update Batch');
+    }
+
+    public function test_batch_details_can_be_updated_without_changing_stock(): void
+    {
+        $this->travelTo('2026-12-16 09:00:00');
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['name' => 'Herbal Energy Drink']);
+        $batch = ProductBatch::factory()->for($product)->create([
+            'batch_no' => 'OLD-001',
+            'mfg_date' => '2026-10-01',
+            'exp_date' => '2027-10-01',
+            'initial_qty' => 10,
+            'current_balance' => 10,
+        ]);
+
+        $response = $this->actingAs($user)->put(route('batches.update', $batch), [
+            'batch_no' => ' NEW-001 ',
+            'mfg_date' => '2026-09-15',
+            'exp_date' => '2027-09-15',
+        ]);
+
+        $response->assertRedirect(route('batches.show', $batch));
+        $response->assertSessionHas('success', 'Batch NEW-001 for Herbal Energy Drink was updated.');
+        $this->assertDatabaseHas('product_batches', [
+            'id' => $batch->id,
+            'batch_no' => 'NEW-001',
+            'mfg_date' => '2026-09-15',
+            'exp_date' => '2027-09-15',
+            'initial_qty' => '10.00',
+            'current_balance' => '10.00',
+        ]);
+        $this->assertDatabaseCount('stock_transactions', 1);
+    }
+
+    public function test_batch_update_allows_keeping_its_own_batch_number(): void
+    {
+        $user = User::factory()->create();
+        $batch = ProductBatch::factory()->create(['batch_no' => 'OCT-2026']);
+
+        $response = $this->actingAs($user)->put(route('batches.update', $batch), [
+            'batch_no' => 'OCT-2026',
+            'mfg_date' => '2026-10-01',
+            'exp_date' => '2027-10-01',
+        ]);
+
+        $response->assertRedirect(route('batches.show', $batch));
+        $response->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('product_batches', ['id' => $batch->id, 'batch_no' => 'OCT-2026']);
+    }
+
+    public function test_batch_update_rejects_batch_number_used_by_another_batch_of_the_same_product(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create();
+        ProductBatch::factory()->for($product)->create(['batch_no' => 'OCT-2026']);
+        $batch = ProductBatch::factory()->for($product)->create(['batch_no' => 'NOV-2026']);
+
+        $response = $this->actingAs($user)
+            ->from(route('batches.edit', $batch))
+            ->put(route('batches.update', $batch), [
+                'batch_no' => 'OCT-2026',
+                'mfg_date' => '2026-11-01',
+                'exp_date' => '2027-11-01',
+            ]);
+
+        $response->assertRedirect(route('batches.edit', $batch));
+        $response->assertSessionHasErrors(['batch_no' => 'This batch number already exists for the selected product.']);
+        $this->assertDatabaseHas('product_batches', ['id' => $batch->id, 'batch_no' => 'NOV-2026']);
+    }
+
+    public function test_batch_update_rejects_expire_date_before_manufacturing_date(): void
+    {
+        $user = User::factory()->create();
+        $batch = ProductBatch::factory()->create(['mfg_date' => '2026-10-01', 'exp_date' => '2027-10-01']);
+
+        $response = $this->actingAs($user)
+            ->from(route('batches.edit', $batch))
+            ->put(route('batches.update', $batch), [
+                'batch_no' => $batch->batch_no,
+                'mfg_date' => '2026-10-01',
+                'exp_date' => '2026-09-30',
+            ]);
+
+        $response->assertRedirect(route('batches.edit', $batch));
+        $response->assertSessionHasErrors(['exp_date' => 'The expire date must be on or after the manufacturing date.']);
+        $this->assertDatabaseHas('product_batches', ['id' => $batch->id, 'exp_date' => '2027-10-01']);
+    }
+
+    public function test_batch_update_allows_clearing_the_batch_number(): void
+    {
+        $user = User::factory()->create();
+        $batch = ProductBatch::factory()->create(['batch_no' => 'OCT-2026']);
+
+        $response = $this->actingAs($user)->put(route('batches.update', $batch), [
+            'batch_no' => '   ',
+            'mfg_date' => '2026-10-01',
+            'exp_date' => '2027-10-01',
+        ]);
+
+        $response->assertRedirect(route('batches.show', $batch));
+        $response->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('product_batches', ['id' => $batch->id, 'batch_no' => null]);
+    }
 }

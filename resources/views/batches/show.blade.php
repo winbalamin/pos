@@ -17,6 +17,7 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('batches.index') }}" class="btn btn-secondary">All Batches</a>
+                <a href="{{ route('batches.edit', $batch) }}" class="btn btn-secondary">Edit Batch</a>
                 <a href="{{ route('batches.create', ['product_id' => $batch->product_id]) }}" class="btn btn-primary">Stock In Again</a>
             </div>
         </div>
@@ -135,11 +136,11 @@
                         <p class="mt-0.5 text-xs text-slate-500">Correct this batch after a count or damage.</p>
                     </div>
                 </div>
-                <form method="POST" action="{{ route('batches.adjustments.store', $batch) }}" class="space-y-4 p-5">
+                <form method="POST" action="{{ route('batches.adjustments.store', $batch) }}" class="space-y-4 p-5" novalidate>
                     @csrf
                     <div>
                         <label for="adjustment-quantity" class="form-label">Quantity change</label>
-                        <input id="adjustment-quantity" name="quantity" type="number" step="0.01" value="{{ old('quantity') }}" required class="form-input" placeholder="e.g. -2 or 3">
+                        <input id="adjustment-quantity" name="quantity" type="number" step="1" value="{{ old('quantity') }}" required class="form-input" placeholder="e.g. -2 or 3" autocomplete="off">
                         <p class="form-hint">Positive adds stock, negative deducts. Balance can never go below zero.</p>
                         @error('quantity')
                             <p class="form-error">{{ $message }}</p>

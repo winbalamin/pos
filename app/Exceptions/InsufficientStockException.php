@@ -33,4 +33,20 @@ class InsufficientStockException extends DomainException
             Quantity::format($batch->current_balance),
         ));
     }
+
+    public static function forInvoiceEdit(ProductBatch $batch, string $requested, string $available): self
+    {
+        $product = $batch->product;
+        $label = $product !== null
+            ? trim($product->inventory_code.' '.$product->name)
+            : 'batch #'.$batch->id;
+
+        return new self(sprintf(
+            'Insufficient stock for %s (batch %s): invoice quantity %s exceeds the available %s (current balance plus the quantity already on this invoice).',
+            $label,
+            $batch->displayName(),
+            Quantity::format($requested),
+            Quantity::format($available),
+        ));
+    }
 }
