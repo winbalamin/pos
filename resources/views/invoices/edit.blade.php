@@ -84,7 +84,7 @@
                                     </td>
                                     <td class="text-right align-top">
                                         <label for="item-price-{{ $item->id }}" class="sr-only">Unit Price</label>
-                                        <input id="item-price-{{ $item->id }}" name="items[{{ $item->id }}][unit_price]" type="number" value="{{ old('items.'.$item->id.'.unit_price', (float) $item->unit_price) }}" step="1" min="0" inputmode="decimal" class="form-input js-line-price ml-auto w-36 text-right" autocomplete="off">
+                                        <input id="item-price-{{ $item->id }}" name="items[{{ $item->id }}][unit_price]" type="number" value="{{ old('items.'.$item->id.'.unit_price', (int) $item->unit_price) }}" step="1" min="0" inputmode="numeric" class="form-input js-line-price ml-auto w-36 text-right" autocomplete="off">
                                         @error('items.'.$item->id.'.unit_price')
                                             <p class="form-error">{{ $message }}</p>
                                         @enderror
@@ -118,8 +118,8 @@
             const rows = Array.from(document.querySelectorAll('[data-line-row]'));
             const totalEl = document.getElementById('invoice-edit-total');
             const formatMoney = (value) =>
-                `${(Number(value) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
-            const round2 = (value) => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+                `${Math.round(Number(value) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 })} ${currency}`;
+            const roundMoney = (value) => Math.round(Number(value) || 0);
 
             const recalculate = () => {
                 let total = 0;
@@ -127,13 +127,13 @@
                 rows.forEach((row) => {
                     const quantity = Number(row.querySelector('.js-line-qty').value) || 0;
                     const price = Number(row.querySelector('.js-line-price').value) || 0;
-                    const lineTotal = round2(quantity * price);
+                    const lineTotal = roundMoney(quantity * price);
 
                     row.querySelector('[data-line-total]').textContent = formatMoney(lineTotal);
                     total += lineTotal;
                 });
 
-                totalEl.textContent = formatMoney(round2(total));
+                totalEl.textContent = formatMoney(roundMoney(total));
             };
 
             rows.forEach((row) => {

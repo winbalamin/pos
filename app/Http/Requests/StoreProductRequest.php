@@ -31,7 +31,7 @@ class StoreProductRequest extends FormRequest
             'inventory_code' => ['required', 'string', 'max:50', 'unique:products,inventory_code'],
             'name' => ['required', 'string', 'max:255'],
             'unit' => ['required', 'string', 'max:30'],
-            'unit_price' => ['nullable', 'numeric', 'min:0', 'decimal:0,2', 'max:999999999999.99'],
+            'unit_price' => ['nullable', 'integer', 'min:0', 'max:999999999999'],
         ];
     }
 
@@ -42,8 +42,8 @@ class StoreProductRequest extends FormRequest
     {
         return [
             'inventory_code.unique' => 'This inventory code is already used by another product.',
+            'unit_price.integer' => 'The unit price must be a whole number.',
             'unit_price.min' => 'The unit price cannot be negative.',
-            'unit_price.decimal' => 'The unit price may have at most 2 decimal places.',
         ];
     }
 }

@@ -137,7 +137,7 @@ The suite covers login, product CRUD and deletion guards, stock in validation, m
 ## Notes
 
 - Quantities are stored as `NUMERIC(14,2)` and calculated with bcmath in PHP.
-- Prices are stored as `NUMERIC(14,2)`; invoice totals use bcmath as well.
+- Money amounts are whole numbers with no decimal places: unit prices must be whole numbers, and line totals/invoice totals are rounded half-up to the nearest whole currency unit.
 - Stock transactions are an append-only log. Batches and products cannot be deleted once stock movements exist, and sale records cannot be deleted from the UI.
 - Expired batches are shown with a red badge but are not blocked from sale, because the PRD only requires visibility. Add a hard block in `RecordPosSaleAction` if you need that policy.
 - Invoice numbering uses the first stock transaction id (`INV-YYYY-NNNNN`) so it stays unique without a counter table. The format can be changed in `RecordPosSaleAction`.

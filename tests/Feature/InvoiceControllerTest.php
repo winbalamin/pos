@@ -124,8 +124,10 @@ class InvoiceControllerTest extends TestCase
             ->assertDontSee('DEC-2026')
             ->assertDontSee('MFG 2026-12-01')
             ->assertDontSee('EXP 2027-12-01')
-            ->assertSee('1,200.00')
-            ->assertSee('6,000.00')
+            ->assertSee('1,200')
+            ->assertDontSee('1,200.00')
+            ->assertSee('6,000')
+            ->assertDontSee('6,000.00')
             ->assertSee('Paid in cash')
             ->assertSee('Print / Save as PDF')
             ->assertSee(config('shop.currency'));
@@ -152,8 +154,9 @@ class InvoiceControllerTest extends TestCase
         $response->assertOk()
             ->assertSee('Original Product Name')
             ->assertDontSee('Renamed Product')
-            ->assertSee('2,000.00')
-            ->assertDontSee('5,000.00');
+            ->assertSee('2,000')
+            ->assertDontSee('2,000.00')
+            ->assertDontSee('5,000');
     }
 
     public function test_invoice_show_returns_404_for_a_missing_sale(): void
@@ -292,6 +295,27 @@ class InvoiceControllerTest extends TestCase
         ]);
         $this->assertDatabaseHas('sales', ['id' => $sale->id, 'total_amount' => '4000.00']);
         $this->assertDatabaseHas('sale_items', ['id' => $item->id, 'quantity' => '4.00', 'unit_price' => '1000.00']);
+    }
+
+    public function test_invoice_update_rejects_a_decimal_unit_price(): void
+    {
+        $user = User::factory()->create();
+        [$sale, , , $item] = $this->createTestSale();
+
+        $response = $this->actingAs($user)
+            ->from(route('invoices.edit', $sale))
+            ->put(route('invoices.update', $sale), [
+                'items' => [
+                    $item->id => ['quantity' => '4', 'unit_price' => '1200.50'],
+                ],
+            ]);
+
+        $response->assertRedirect(route('invoices.edit', $sale));
+        $response->assertSessionHasErrors([
+            "items.{$item->id}.unit_price" => 'Unit price must be a whole number.',
+        ]);
+        $this->assertDatabaseHas('sales', ['id' => $sale->id, 'total_amount' => '4000.00']);
+        $this->assertDatabaseHas('sale_items', ['id' => $item->id, 'unit_price' => '1000.00', 'line_total' => '4000.00']);
     }
 
     public function test_invoice_update_requires_every_invoice_line(): void

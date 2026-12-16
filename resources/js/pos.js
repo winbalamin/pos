@@ -38,8 +38,10 @@ if (config && document.getElementById('pos-app')) {
 
     const formatQty = (value) => round2(value).toLocaleString('en-US', { maximumFractionDigits: 2 });
 
+    const roundMoney = (value) => Math.round(Number(value) || 0);
+
     const formatMoney = (value) =>
-        `${round2(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${config.currency}`;
+        `${roundMoney(value).toLocaleString('en-US', { maximumFractionDigits: 0 })} ${config.currency}`;
 
     const el = (tag, className = '', text = null) => {
         const node = document.createElement(tag);
@@ -236,7 +238,7 @@ if (config && document.getElementById('pos-app')) {
 
             const qtyCell = el('td', 'text-right font-semibold tabular-nums text-slate-900', formatQty(line.quantity));
 
-            const amountCell = el('td', 'text-right tabular-nums font-semibold text-slate-900', formatMoney(round2(line.quantity * product.unit_price)));
+            const amountCell = el('td', 'text-right tabular-nums font-semibold text-slate-900', formatMoney(line.quantity * product.unit_price));
 
             const actionCell = el('td', 'text-right');
             const removeButton = el('button', 'rounded-md px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50', 'Remove');
@@ -249,13 +251,11 @@ if (config && document.getElementById('pos-app')) {
         });
 
         const totalQuantity = round2(cart.reduce((sum, line) => sum + line.quantity, 0));
-        const totalAmount = round2(
-            cart.reduce((sum, line) => {
-                const product = findProduct(line.productId);
+        const totalAmount = cart.reduce((sum, line) => {
+            const product = findProduct(line.productId);
 
-                return product ? sum + line.quantity * product.unit_price : sum;
-            }, 0),
-        );
+            return product ? sum + line.quantity * product.unit_price : sum;
+        }, 0);
         const lineCount = cart.length;
 
         cartEmpty.classList.toggle('hidden', lineCount > 0);

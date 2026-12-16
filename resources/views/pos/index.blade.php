@@ -111,7 +111,7 @@
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-sm font-medium text-slate-600">Total amount</span>
-                            <span id="pos-total-amount" class="text-2xl font-semibold tabular-nums text-slate-900">0.00 {{ config('shop.currency') }}</span>
+                            <span id="pos-total-amount" class="text-2xl font-semibold tabular-nums text-slate-900">0 {{ config('shop.currency') }}</span>
                         </div>
                     </div>
 

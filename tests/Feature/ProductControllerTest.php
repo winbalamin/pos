@@ -54,7 +54,7 @@ class ProductControllerTest extends TestCase
             'inventory_code' => '  bev-001 ',
             'name' => '  Herbal Energy Drink ',
             'unit' => ' Can ',
-            'unit_price' => '1250.50',
+            'unit_price' => '1250',
         ]);
 
         $response->assertRedirect(route('products.index'));
@@ -63,8 +63,26 @@ class ProductControllerTest extends TestCase
             'inventory_code' => 'BEV-001',
             'name' => 'Herbal Energy Drink',
             'unit' => 'Can',
-            'unit_price' => '1250.50',
+            'unit_price' => '1250.00',
         ]);
+    }
+
+    public function test_product_creation_rejects_a_decimal_unit_price(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)
+            ->from(route('products.create'))
+            ->post(route('products.store'), [
+                'inventory_code' => 'BEV-001',
+                'name' => 'Herbal Energy Drink',
+                'unit' => 'Can',
+                'unit_price' => '1250.50',
+            ]);
+
+        $response->assertRedirect(route('products.create'));
+        $response->assertSessionHasErrors(['unit_price' => 'The unit price must be a whole number.']);
+        $this->assertDatabaseCount('products', 0);
     }
 
     public function test_product_creation_rejects_a_negative_unit_price(): void

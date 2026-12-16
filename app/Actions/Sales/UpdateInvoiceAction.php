@@ -6,6 +6,7 @@ use App\Exceptions\InsufficientStockException;
 use App\Models\ProductBatch;
 use App\Models\Sale;
 use App\Models\StockTransaction;
+use App\Support\Money;
 use App\Support\Quantity;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -94,7 +95,7 @@ final class UpdateInvoiceAction
                         ->update(['quantity' => $newQuantity]);
                 }
 
-                $lineTotal = bcmul($newQuantity, $newUnitPrice, 2);
+                $lineTotal = Money::lineTotal($newQuantity, $newUnitPrice);
                 $totalAmount = Quantity::add($totalAmount, $lineTotal);
 
                 $item->update([

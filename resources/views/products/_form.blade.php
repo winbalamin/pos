@@ -59,8 +59,8 @@
 
     <div>
         <label for="unit_price" class="form-label">Unit Price ({{ config('shop.currency') }})</label>
-        <input id="unit_price" name="unit_price" type="number" value="{{ $priceValue }}" min="0" step="1" inputmode="decimal" class="form-input" placeholder="e.g. 1500" autocomplete="off">
-        <p class="form-hint">Selling price used on POS invoices. Use the arrows to change by 1, or leave empty for 0.</p>
+        <input id="unit_price" name="unit_price" type="number" value="{{ $priceValue }}" min="0" step="1" inputmode="numeric" class="form-input" placeholder="e.g. 1500" autocomplete="off">
+        <p class="form-hint">Selling price used on POS invoices. Whole numbers only — use the arrows to change by 1, or leave empty for 0.</p>
         @error('unit_price')
             <p class="form-error">{{ $message }}</p>
         @enderror

@@ -7,6 +7,7 @@ use App\Exceptions\InsufficientStockException;
 use App\Models\ProductBatch;
 use App\Models\Sale;
 use App\Models\StockTransaction;
+use App\Support\Money;
 use App\Support\Quantity;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -73,7 +74,7 @@ final class RecordPosSaleAction
                 /** @var ProductBatch $batch */
                 $batch = $batches->get($batchId);
                 $unitPrice = Quantity::normalize($batch->product->unit_price);
-                $lineTotal = bcmul($quantity, $unitPrice, 2);
+                $lineTotal = Money::lineTotal($quantity, $unitPrice);
                 $totalAmount = Quantity::add($totalAmount, $lineTotal);
 
                 $saleLines[] = [
