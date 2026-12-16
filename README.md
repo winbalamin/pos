@@ -9,7 +9,7 @@ It intentionally contains **no double-entry accounting, general ledger, P&L, tax
 - **Product master** - inventory code (unique, uppercase), product name, unit and unit selling price.
 - **Batch-based stock in** - every receipt creates its own batch with manufacturing date, expire date, initial quantity and a linked `IN` movement. Batch number, manufacturing date and expire date can be corrected later from the batch list.
 - **Manual batch selection POS** - choose product -> choose the exact batch (MFG/EXP/remaining balance shown) -> enter quantity -> confirm. No automatic FIFO; only the selected batch is deducted.
-- **Invoices** - every confirmed sale creates an invoice (`INV-YYYY-NNNNN`) with customer details, line items, batch info, unit prices, totals and remarks. Open it from **Invoices** and use **Print / Save as PDF** (A4 layout).
+- **Invoices** - every confirmed sale creates an invoice (`INV-YYYY-NNNNN`) with customer details, line items, unit prices, totals and remarks. Open it from **Invoices** and use **Print / Save as PDF** (A4 layout). Batch numbers and MFG/EXP dates stay in the stock records and are not printed on the customer invoice.
 - **Editable invoices** - after a sale, customer name, phone, remarks, line quantities and unit prices can be corrected with **Edit Invoice**. Quantity changes automatically adjust the linked batch balance and `OUT_POS` transaction; lines cannot be added or removed.
 - **Historical price snapshots** - invoice lines store the product name, unit and unit price used at sale time, so later price/name changes do not alter old invoices.
 - **Stock balance views** - product totals plus batch-level In / Out / Balance, with filters for manufacturing date, expire date and expiry status.

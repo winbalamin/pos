@@ -65,11 +65,6 @@
                         <td class="px-3 py-3 align-top text-slate-500">{{ $index + 1 }}</td>
                         <td class="px-3 py-3 align-top">
                             <p class="font-medium text-slate-900">{{ $item->product_name }}</p>
-                            <p class="mt-0.5 text-xs text-slate-500">
-                                Batch {{ $item->batch_no ?? '#'.$item->batch_id }}
-                                · MFG {{ $item->mfg_date->toDateString() }}
-                                · EXP {{ $item->exp_date->toDateString() }}
-                            </p>
                         </td>
                         <td class="px-3 py-3 text-right align-top tabular-nums text-slate-700">
                             {{ Quantity::format($item->quantity) }} {{ $item->unit }}
