@@ -8,6 +8,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ShopSettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -44,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/inventory/export', [ReportController::class, 'exportInventory'])->name('reports.inventory.export');
     Route::get('/reports/movements', [ReportController::class, 'movements'])->name('reports.movements');
     Route::get('/reports/movements/export', [ReportController::class, 'exportMovements'])->name('reports.movements.export');
+
+    Route::get('/settings', [ShopSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [ShopSettingController::class, 'update'])->name('settings.update');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });

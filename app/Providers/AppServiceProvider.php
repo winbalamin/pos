@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ShopSetting;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -24,6 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        ShopSetting::applyCurrentToConfig();
+
         Model::preventLazyLoading(! app()->isProduction());
 
         RateLimiter::for('login', function (Request $request): Limit {

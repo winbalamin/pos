@@ -16,6 +16,7 @@ It intentionally contains **no double-entry accounting, general ledger, P&L, tax
 - **Stock movement log** - every `IN`, `OUT_POS` and `ADJUSTMENT` transaction with reference and remarks. POS references link straight to their invoice.
 - **Stock adjustments** - positive/negative corrections with a required reason.
 - **Excel export** - inventory report and stock movements export to `.xlsx`.
+- **Shop settings** - edit shop name, address, phone, email, currency and invoice footer from **Shop Settings**; the saved values are used on invoice headers and POS screens.
 - **Data integrity** - all stock changes run in database transactions with row locks, and PostgreSQL `CHECK` constraints block negative balances, invalid quantities and negative prices.
 - **Session login** - single-owner login (seeded account).
 
@@ -51,7 +52,7 @@ DB_USERNAME=postgres
 DB_PASSWORD=your-password
 ```
 
-Set your shop details used on invoices:
+Set your initial shop details used on invoices (these are only defaults until you save them in **Shop Settings** inside the app):
 
 ```dotenv
 SHOP_NAME="Your Shop Name"
@@ -106,6 +107,7 @@ php artisan tinker --execute 'App\Models\User::where("email", "owner@batchpos.te
 | Stock In / batches | `/batches` |
 | Stock balance report (+ Excel export) | `/reports/inventory` |
 | Stock movement log (+ Excel export) | `/reports/movements` |
+| Shop settings (name, address, phone, currency, invoice footer) | `/settings` |
 
 ## Invoice workflow
 
